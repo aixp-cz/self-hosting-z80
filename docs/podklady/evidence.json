@@ -1,0 +1,275 @@
+{
+  "task": "bootstrap",
+  "mode": "emu",
+  "rom": {
+    "bytes": 32768,
+    "sha256": "3cda8cb66aa5bfb0189f4c693ff9575e4693c02c08cedef51639df57df8df863"
+  },
+  "checks": {
+    "hand_vm_load_output_done": true,
+    "A_equals_B": true,
+    "B_equals_C": true,
+    "demo_behavior_changed": true,
+    "stock_demo_output_hex": "410a",
+    "mutated_demo_output_hex": "420b",
+    "H_equals_H2": true,
+    "hex_demo_output": "410a",
+    "source_compile_status": "done",
+    "source_run": true
+  },
+  "physical_execution": false,
+  "compiler_source": "compiler\\self_bucketed.stack",
+  "hex_source": "compiler\\hex_bucketed.stack",
+  "firmware-rom": {
+    "bytes": 32768,
+    "sha256": "3cda8cb66aa5bfb0189f4c693ff9575e4693c02c08cedef51639df57df8df863"
+  },
+  "firmware-rom-hex": {
+    "data_bytes": 32768,
+    "file_bytes": 90124,
+    "sha256": "8314c223014ec256d3dc22166811dad2d47c7589c86667c2de66d0ccb3f90e4c",
+    "roundtrip_verified": true
+  },
+  "A": {
+    "bytes": 4498,
+    "sha256": "446348fc46ee658b79804f97ea0cc5cd5c056b8712e52887de06a6c73f21ecfc"
+  },
+  "B": {
+    "bytes": 4498,
+    "sha256": "446348fc46ee658b79804f97ea0cc5cd5c056b8712e52887de06a6c73f21ecfc"
+  },
+  "C": {
+    "bytes": 4498,
+    "sha256": "446348fc46ee658b79804f97ea0cc5cd5c056b8712e52887de06a6c73f21ecfc"
+  },
+  "stock-demo-bytecode": {
+    "bytes": 12,
+    "sha256": "4192b9c41b44c6c5f6ca7f5e6d2be53ed8d3069e7df84784d1d68956bf686544"
+  },
+  "stock-demo-output": {
+    "bytes": 2,
+    "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0"
+  },
+  "mutated-compiler": {
+    "bytes": 4502,
+    "sha256": "64e2221b57a763a8f5fb99b4365161dc9a39e5a1da08fd002e3772c9ebdd3fc9"
+  },
+  "mutated-demo-bytecode": {
+    "bytes": 12,
+    "sha256": "ab777eb55bd71ba3864aac10b4c457cb31d443db967185b2852be7132e65c9eb"
+  },
+  "mutated-demo-output": {
+    "bytes": 2,
+    "sha256": "c9430e1fa13a26d0a46699e217402d85cfd60ceebcfdbd9dc37c08bda031ce99"
+  },
+  "hex-compiler": {
+    "bytes": 4765,
+    "sha256": "80edaedee11509f3c6d25fc4dd5f39f41b195d87efb3182b4f607d55bd746f4a"
+  },
+  "hex-compiler-rebuilt": {
+    "bytes": 4765,
+    "sha256": "80edaedee11509f3c6d25fc4dd5f39f41b195d87efb3182b4f607d55bd746f4a"
+  },
+  "stock-hex-demo-partial": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "hex-demo-bytecode": {
+    "bytes": 12,
+    "sha256": "4192b9c41b44c6c5f6ca7f5e6d2be53ed8d3069e7df84784d1d68956bf686544"
+  },
+  "hex-demo-output": {
+    "bytes": 2,
+    "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0"
+  },
+  "source-input": {
+    "bytes": 823,
+    "sha256": "72fa166231904a039d9c901ec52658469329d2c9d62a5a93c7c5999f3ac50a9e"
+  },
+  "source-bytecode": {
+    "bytes": 228,
+    "sha256": "f498e69631d56e8fb228d9cf4d531e108e8627088bfa5c83c59ece6e8a41253b"
+  },
+  "source-output": {
+    "bytes": 71,
+    "sha256": "258e13d8a56546833b07f13555665a2b116693fa8c1725336be2d54d39684b3d"
+  },
+  "protocol_runs": [
+    {
+      "label": "hand-vm-smoke",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 1,
+      "host_wire_bytes": 8,
+      "target_wire_bytes": 11,
+      "tstates": 347429,
+      "cpu_seconds_default_614400_hz": 0.5654768880208333,
+      "cpu_seconds_fast_4915200_hz": 0.07068461100260416
+    },
+    {
+      "label": "ROM-A-compiles-self-to-B",
+      "command": "R",
+      "status": "done",
+      "output_bytes": 4498,
+      "host_wire_bytes": 8185,
+      "target_wire_bytes": 17182,
+      "tstates": 983951569,
+      "cpu_seconds_default_614400_hz": 1601.4836735026042,
+      "cpu_seconds_fast_4915200_hz": 200.18545918782553
+    },
+    {
+      "label": "B-recompiles-self-to-C",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 4498,
+      "host_wire_bytes": 12685,
+      "target_wire_bytes": 21682,
+      "tstates": 984883129,
+      "cpu_seconds_default_614400_hz": 1602.999884440104,
+      "cpu_seconds_fast_4915200_hz": 200.374985555013
+    },
+    {
+      "label": "B-compiles-demo",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 12,
+      "host_wire_bytes": 4525,
+      "target_wire_bytes": 4550,
+      "tstates": 3817587,
+      "cpu_seconds_default_614400_hz": 6.2135205078125,
+      "cpu_seconds_fast_4915200_hz": 0.7766900634765626
+    },
+    {
+      "label": "stock-demo-execution",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 2,
+      "host_wire_bytes": 15,
+      "target_wire_bytes": 20,
+      "tstates": 350385,
+      "cpu_seconds_default_614400_hz": 0.5702880859375,
+      "cpu_seconds_fast_4915200_hz": 0.0712860107421875
+    },
+    {
+      "label": "B-builds-mutated-compiler",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 4502,
+      "host_wire_bytes": 12689,
+      "target_wire_bytes": 21694,
+      "tstates": 985401449,
+      "cpu_seconds_default_614400_hz": 1603.8435042317708,
+      "cpu_seconds_fast_4915200_hz": 200.48043802897135
+    },
+    {
+      "label": "mutant-compiles-demo",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 12,
+      "host_wire_bytes": 4529,
+      "target_wire_bytes": 4554,
+      "tstates": 3820737,
+      "cpu_seconds_default_614400_hz": 6.2186474609375,
+      "cpu_seconds_fast_4915200_hz": 0.7773309326171876
+    },
+    {
+      "label": "mutated-demo-execution",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 2,
+      "host_wire_bytes": 15,
+      "target_wire_bytes": 20,
+      "tstates": 350385,
+      "cpu_seconds_default_614400_hz": 0.5702880859375,
+      "cpu_seconds_fast_4915200_hz": 0.0712860107421875
+    },
+    {
+      "label": "B-builds-hex-compiler",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 4765,
+      "host_wire_bytes": 13333,
+      "target_wire_bytes": 22864,
+      "tstates": 1042896563,
+      "cpu_seconds_default_614400_hz": 1697.4227913411457,
+      "cpu_seconds_fast_4915200_hz": 212.17784891764322
+    },
+    {
+      "label": "H-rebuilds-H2",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 4765,
+      "host_wire_bytes": 13600,
+      "target_wire_bytes": 23131,
+      "tstates": 1056611115,
+      "cpu_seconds_default_614400_hz": 1719.7446533203124,
+      "cpu_seconds_fast_4915200_hz": 214.96808166503905
+    },
+    {
+      "label": "B-rejects-hex-demo",
+      "command": "L",
+      "status": "error",
+      "output_bytes": 0,
+      "host_wire_bytes": 4513,
+      "target_wire_bytes": 4514,
+      "tstates": 2594601,
+      "cpu_seconds_default_614400_hz": 4.2229833984375,
+      "cpu_seconds_fast_4915200_hz": 0.5278729248046875
+    },
+    {
+      "label": "H-compiles-hex-demo",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 12,
+      "host_wire_bytes": 4796,
+      "target_wire_bytes": 4821,
+      "tstates": 4488973,
+      "cpu_seconds_default_614400_hz": 7.306271158854167,
+      "cpu_seconds_fast_4915200_hz": 0.9132838948567709
+    },
+    {
+      "label": "hex-demo-execution",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 2,
+      "host_wire_bytes": 15,
+      "target_wire_bytes": 20,
+      "tstates": 350385,
+      "cpu_seconds_default_614400_hz": 0.5702880859375,
+      "cpu_seconds_fast_4915200_hz": 0.0712860107421875
+    },
+    {
+      "label": "ROM-compiles-primes.stack",
+      "command": "R",
+      "status": "done",
+      "output_bytes": 228,
+      "host_wire_bytes": 825,
+      "target_wire_bytes": 1282,
+      "tstates": 60809539,
+      "cpu_seconds_default_614400_hz": 98.97385904947917,
+      "cpu_seconds_fast_4915200_hz": 12.371732381184897
+    },
+    {
+      "label": "run-primes.stack",
+      "command": "L",
+      "status": "done",
+      "output_bytes": 71,
+      "host_wire_bytes": 231,
+      "target_wire_bytes": 374,
+      "tstates": 128921712,
+      "cpu_seconds_default_614400_hz": 209.833515625,
+      "cpu_seconds_fast_4915200_hz": 26.229189453125
+    }
+  ],
+  "wire": {
+    "host_to_target_bytes": 79964,
+    "target_to_host_bytes": 126720,
+    "total_bytes": 206684,
+    "ideal_sequential_seconds_at_9600_8n1": 215.29583333333332,
+    "timing_note": "Counts every direction sequentially at 10 bits per byte; full-duplex transfer can overlap some host and target bytes."
+  },
+  "tstates": 5259595692,
+  "tstate_precision": "exact instruction T-states from SkoolKit CSimulator register 25; host wait time and real board clock are excluded",
+  "cpu_seconds_default_614400_hz": 8560.53986328125,
+  "cpu_seconds_fast_4915200_hz": 1070.0674829101563
+}

@@ -1,0 +1,16 @@
+ABOUT_ME.*
+KICKOFF.md
+setup.sh
+setup.ps1
+__pycache__/
+.pytest_cache/
+.work-tools/
+/bench/.test-work/
+/hardware/out/
+/bench/out/
+/bench/serial-out/
+/JOURNAL.md
+node_modules/
+.venv/
+venv/
+.cache/

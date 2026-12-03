@@ -1,0 +1,143 @@
+\ Self-hosted compiler. Scratch memory and generated code use separate ranges.
+: hp 13000 ; : dc 13002 ; : depth 13004 ; : ch 13006 ; : tl 13008 ;
+: num 13010 ; : idx 13012 ; : tmp 13014 ; : found 13016 ; : state 13018 ;
+: mainaddr 13020 ; : mainseen 13022 ; : valid 13024 ; : rec 13026 ;
+: tok 12544 ; : dict 8192 ; : controls 12600 ;
+: fail abort ;
+: emit hp @ 8192 < if hp @ c! hp @ 1 + hp ! else drop fail then ;
+: high 0 swap begin dup 256 < 0 = while 256 - swap 1 + swap repeat drop ;
+: word dup 255 and emit high emit ;
+: patch tmp ! dup 255 and tmp @ c! high tmp @ 1 + c! ;
+
+: nextch get dup 128 < if ch ! else drop fail then ;
+: whitespace ch @ 33 < ;
+: scan
+  begin
+    begin ch @ 0 = 0 = whitespace and while nextch repeat
+    ch @ 92 = if begin ch @ 0 = 0 = ch @ 10 = 0 = and while nextch repeat 1 else 0 then
+  0 = until
+  0 tl !
+  begin ch @ 0 = 0 = whitespace 0 = and while
+    tl @ 31 < if ch @ tok tl @ + c! tl @ 1 + tl ! nextch else fail then
+  repeat ;
+: number
+  0 num ! 1 valid ! 1 13032 ! 0 idx !
+  begin idx @ tl @ < while
+    tok idx @ + c@ dup 48 < over 57 swap < or if drop 0 valid ! 0 13032 ! else
+      48 - num @ 6553 < if num @ 10 * + num ! else
+        num @ 6553 = over 6 < and if num @ 10 * + num ! else drop 0 valid ! then
+      then
+    then idx @ 1 + idx !
+  repeat ;
+
+: record dict swap 34 * + ;
+: lookup
+  65535 found ! 0 idx !
+  begin idx @ dc @ < while
+    idx @ record rec !
+    rec @ c@ tl @ = if
+      1 valid ! 0 tmp !
+      begin tmp @ tl @ < while
+        tok tmp @ + c@ rec @ 1 + tmp @ + c@ = 0 = if 0 valid ! then
+        tmp @ 1 + tmp !
+      repeat
+      valid @ if idx @ found ! then
+    then idx @ 1 + idx !
+  repeat ;
+: addname
+  dc @ 128 < 0 = if fail then
+  lookup found @ 65535 = 0 = if fail then
+  dc @ record rec ! tl @ rec @ c! 0 idx !
+  begin idx @ tl @ < while tok idx @ + c@ rec @ 1 + idx @ + c! idx @ 1 + idx ! repeat
+  hp @ rec @ 32 + ! dc @ 1 + dc ! ;
+: pushctrl
+  depth @ 64 < 0 = if fail then
+  controls depth @ 4 * + dup 13028 ! !
+  13028 @ 2 + ! depth @ 1 + depth ! ;
+: popctrl depth @ 0 = if fail then depth @ 1 - depth ! ;
+: ctype controls depth @ 1 - 4 * + @ ;
+: cval controls depth @ 1 - 4 * + 2 + @ ;
+: need depth @ 0 = if fail then ctype = 0 = if fail then ;
+: reserved
+  0 found !
+  tl @ 3 = tok 0 + c@ 100 = and tok 1 + c@ 117 = and tok 2 + c@ 112 = and if 1 found ! then
+  tl @ 4 = tok 0 + c@ 100 = and tok 1 + c@ 114 = and tok 2 + c@ 111 = and tok 3 + c@ 112 = and if 1 found ! then
+  tl @ 4 = tok 0 + c@ 115 = and tok 1 + c@ 119 = and tok 2 + c@ 97 = and tok 3 + c@ 112 = and if 1 found ! then
+  tl @ 4 = tok 0 + c@ 111 = and tok 1 + c@ 118 = and tok 2 + c@ 101 = and tok 3 + c@ 114 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 43 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 45 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 42 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 61 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 60 = and if 1 found ! then
+  tl @ 3 = tok 0 + c@ 97 = and tok 1 + c@ 110 = and tok 2 + c@ 100 = and if 1 found ! then
+  tl @ 2 = tok 0 + c@ 111 = and tok 1 + c@ 114 = and if 1 found ! then
+  tl @ 3 = tok 0 + c@ 120 = and tok 1 + c@ 111 = and tok 2 + c@ 114 = and if 1 found ! then
+  tl @ 2 = tok 0 + c@ 99 = and tok 1 + c@ 64 = and if 1 found ! then
+  tl @ 2 = tok 0 + c@ 99 = and tok 1 + c@ 33 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 64 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 33 = and if 1 found ! then
+  tl @ 3 = tok 0 + c@ 103 = and tok 1 + c@ 101 = and tok 2 + c@ 116 = and if 1 found ! then
+  tl @ 3 = tok 0 + c@ 112 = and tok 1 + c@ 117 = and tok 2 + c@ 116 = and if 1 found ! then
+  tl @ 5 = tok 0 + c@ 97 = and tok 1 + c@ 98 = and tok 2 + c@ 111 = and tok 3 + c@ 114 = and tok 4 + c@ 116 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 58 = and if 1 found ! then
+  tl @ 1 = tok 0 + c@ 59 = and if 1 found ! then
+  tl @ 2 = tok 0 + c@ 105 = and tok 1 + c@ 102 = and if 1 found ! then
+  tl @ 4 = tok 0 + c@ 101 = and tok 1 + c@ 108 = and tok 2 + c@ 115 = and tok 3 + c@ 101 = and if 1 found ! then
+  tl @ 4 = tok 0 + c@ 116 = and tok 1 + c@ 104 = and tok 2 + c@ 101 = and tok 3 + c@ 110 = and if 1 found ! then
+  tl @ 5 = tok 0 + c@ 98 = and tok 1 + c@ 101 = and tok 2 + c@ 103 = and tok 3 + c@ 105 = and tok 4 + c@ 110 = and if 1 found ! then
+  tl @ 5 = tok 0 + c@ 119 = and tok 1 + c@ 104 = and tok 2 + c@ 105 = and tok 3 + c@ 108 = and tok 4 + c@ 101 = and if 1 found ! then
+  tl @ 6 = tok 0 + c@ 114 = and tok 1 + c@ 101 = and tok 2 + c@ 112 = and tok 3 + c@ 101 = and tok 4 + c@ 97 = and tok 5 + c@ 116 = and if 1 found ! then
+  tl @ 5 = tok 0 + c@ 117 = and tok 1 + c@ 110 = and tok 2 + c@ 116 = and tok 3 + c@ 105 = and tok 4 + c@ 108 = and if 1 found ! then
+  found @ ;
+
+: define
+  scan tl @ 0 = if fail then reserved if fail then number 13032 @ if fail then
+  addname
+  tl @ 4 = tok 0 + c@ 109 = and tok 1 + c@ 97 = and tok 2 + c@ 105 = and tok 3 + c@ 110 = and if 1 mainseen ! hp @ mainaddr ! then
+  1 state ! ;
+: compiletoken
+  0 13030 !
+  tl @ 3 = tok 0 + c@ 100 = and tok 1 + c@ 117 = and tok 2 + c@ 112 = and if 5 emit 1 13030 ! then
+  tl @ 4 = tok 0 + c@ 100 = and tok 1 + c@ 114 = and tok 2 + c@ 111 = and tok 3 + c@ 112 = and if 6 emit 1 13030 ! then
+  tl @ 4 = tok 0 + c@ 115 = and tok 1 + c@ 119 = and tok 2 + c@ 97 = and tok 3 + c@ 112 = and if 7 emit 1 13030 ! then
+  tl @ 4 = tok 0 + c@ 111 = and tok 1 + c@ 118 = and tok 2 + c@ 101 = and tok 3 + c@ 114 = and if 8 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 43 = and if 9 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 45 = and if 10 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 42 = and if 11 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 61 = and if 12 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 60 = and if 13 emit 1 13030 ! then
+  tl @ 3 = tok 0 + c@ 97 = and tok 1 + c@ 110 = and tok 2 + c@ 100 = and if 14 emit 1 13030 ! then
+  tl @ 2 = tok 0 + c@ 111 = and tok 1 + c@ 114 = and if 15 emit 1 13030 ! then
+  tl @ 3 = tok 0 + c@ 120 = and tok 1 + c@ 111 = and tok 2 + c@ 114 = and if 16 emit 1 13030 ! then
+  tl @ 2 = tok 0 + c@ 99 = and tok 1 + c@ 64 = and if 17 emit 1 13030 ! then
+  tl @ 2 = tok 0 + c@ 99 = and tok 1 + c@ 33 = and if 18 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 64 = and if 19 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 33 = and if 20 emit 1 13030 ! then
+  tl @ 3 = tok 0 + c@ 103 = and tok 1 + c@ 101 = and tok 2 + c@ 116 = and if 21 emit 1 13030 ! then
+  tl @ 3 = tok 0 + c@ 112 = and tok 1 + c@ 117 = and tok 2 + c@ 116 = and if 22 emit 1 13030 ! then
+  tl @ 5 = tok 0 + c@ 97 = and tok 1 + c@ 98 = and tok 2 + c@ 111 = and tok 3 + c@ 114 = and tok 4 + c@ 116 = and if 23 emit 1 13030 ! then
+  tl @ 1 = tok 0 + c@ 59 = and if depth @ 0 = 0 = if fail then 0 emit 0 state ! 1 13030 ! then
+  tl @ 2 = tok 0 + c@ 105 = and tok 1 + c@ 102 = and if 3 emit hp @ 1 pushctrl 0 word 1 13030 ! then
+  tl @ 4 = tok 0 + c@ 101 = and tok 1 + c@ 108 = and tok 2 + c@ 115 = and tok 3 + c@ 101 = and if 1 need 2 emit hp @ 0 word cval hp @ swap patch popctrl 2 pushctrl 1 13030 ! then
+  tl @ 4 = tok 0 + c@ 116 = and tok 1 + c@ 104 = and tok 2 + c@ 101 = and tok 3 + c@ 110 = and if depth @ 0 = if fail then ctype 1 = ctype 2 = or 0 = if fail then cval hp @ swap patch popctrl 1 13030 ! then
+  tl @ 5 = tok 0 + c@ 98 = and tok 1 + c@ 101 = and tok 2 + c@ 103 = and tok 3 + c@ 105 = and tok 4 + c@ 110 = and if hp @ 3 pushctrl 1 13030 ! then
+  tl @ 5 = tok 0 + c@ 117 = and tok 1 + c@ 110 = and tok 2 + c@ 116 = and tok 3 + c@ 105 = and tok 4 + c@ 108 = and if 3 need 3 emit cval word popctrl 1 13030 ! then
+  tl @ 5 = tok 0 + c@ 119 = and tok 1 + c@ 104 = and tok 2 + c@ 105 = and tok 3 + c@ 108 = and tok 4 + c@ 101 = and if 3 need 3 emit hp @ 4 pushctrl 0 word 1 13030 ! then
+  tl @ 6 = tok 0 + c@ 114 = and tok 1 + c@ 101 = and tok 2 + c@ 112 = and tok 3 + c@ 101 = and tok 4 + c@ 97 = and tok 5 + c@ 116 = and if 4 need cval popctrl 3 need 2 emit cval word popctrl hp @ swap patch 1 13030 ! then
+
+  13030 @ 0 = if
+    number valid @ if 1 emit num @ word else
+      lookup found @ 65535 = if fail then 4 emit found @ record 32 + @ word
+    then
+  then ;
+: main
+  3 hp ! 0 dc ! 0 depth ! 0 state ! 0 mainseen !
+  2 0 c! nextch
+  begin scan tl @ 0 = 0 = while
+    state @ 0 = if
+      tl @ 1 = tok 0 + c@ 58 = and if define else fail then
+    else compiletoken then
+  repeat
+  state @ mainseen @ 0 = or if fail then
+  mainaddr @ 1 patch
+  0 idx ! begin idx @ hp @ < while idx @ c@ put idx @ 1 + idx ! repeat ;

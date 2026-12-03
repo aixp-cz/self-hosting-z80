@@ -1,0 +1,36 @@
+\ Print the primes from 2 through 100, one per line.
+\ Guest memory stores n, divisor, remainder, and a primality flag.
+: n 0 ;
+: divisor 2 ;
+: remainder 4 ;
+: prime 6 ;
+
+: test-prime
+  1 prime !
+  2 divisor !
+  begin divisor @ n @ < prime @ and while
+    n @ remainder !
+    \ Reduce n modulo divisor using subtraction.
+    begin remainder @ divisor @ < 0 = while
+      remainder @ divisor @ - remainder !
+    repeat
+    remainder @ 0 = if 0 prime ! then
+    divisor @ 1 + divisor !
+  repeat ;
+
+: print-decimal
+  \ Values are at most 100. Count tens and print the remainder.
+  0 swap
+  begin dup 10 < 0 = while
+    10 - swap 1 + swap
+  repeat
+  swap dup if 48 + put else drop then
+  48 + put 10 put ;
+
+: main
+  2 n !
+  begin n @ 101 < while
+    test-prime
+    prime @ if n @ print-decimal then
+    n @ 1 + n !
+  repeat ;
